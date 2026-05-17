@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Movimiento Integral · Kiko Martínez</title>
+<meta name="description" content="El último protocolo de Kiko Martínez. Cuatro pilares para volver a habitar tu cuerpo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,200;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f1ebe0;
+  --paper-warm: #ede5d6;
+  --paper-shadow: #e3dac8;
+  --ink: #2a2218;
+  --ink-soft: #5a4d3c;
+  --ink-faded: #8a7d6c;
+  --gold: #9a7c3e;
+  --gold-soft: rgba(154, 124, 62, 0.4);
+  --sage: #7a8b6c;
+  --terracotta: #b8714d;
+  --dark: #1a1410;
+  --dark-warm: #221a13;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ============ TEXTURE OVERLAY ============ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.13 0 0 0 0 0.08 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+/* ============ PROGRESS BAR ============ */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--gold);
+  z-index: 100;
+  transition: width 0.1s ease-out;
+}
+
+/* ============ NAVIGATION (subtle) ============ */
+.brand-fixed {
+  position: fixed;
+  top: 32px;
+  left: 40px;
+  z-index: 50;
+  font-family: 'Fraunces', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  color: var(--ink);
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.brand-fixed.visible { opacity: 0.7; }
+
+/* ============ AUDIO TOGGLE ============ */
+.audio-toggle {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 50;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--gold-soft);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.audio-toggle:hover {
+  background: var(--paper-warm);
+  border-color: var(--gold);
+  transform: scale(1.05);
+}
+
+.audio-toggle.playing { background: var(--dark); border-color: var(--gold); }
+.audio-toggle.playing .audio-icon path { stroke: var(--paper); }
+
+.audio-icon { width: 22px; height: 22px; }
+.audio-icon path { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+
+.audio-pulse {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.audio-toggle.playing .audio-pulse {
+  animation: pulse 2.5s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ============ SECTIONS BASE ============ */
+section {
+  position: relative;
+  z-index: 2;
+  padding: 120px 8%;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.container-narrow {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.4s ease, transform 1.4s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 8%;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 60px;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 10vw, 7.5rem);
+  font-weight: 200;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 50px;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-title .line-2 {
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 300;
+}
+
+.hero-subtitle {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-soft);
+  max-width: 480px;
+  line-height: 1.6;
+  margin-bottom: 80px;
+}
+
+.hero-divider {
+  width: 1px;
+  height: 80px;
+  background: var(--gold-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-divider::after {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: var(--gold);
+  animation: scroll-cue 2.8s ease-in-out infinite;
+}
+
+@keyframes scroll-cue {
+  0% { top: -80px; }
+  60%, 100% { top: 100%; }
+}
+
+.scroll-text {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: gentle-bounce 2.5s ease-in-out infinite;
+}
+
+.scroll-text svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ============ STORY / CONTEXT ============ */
+.story {
+  background: var(--paper-warm);
+  padding: 180px 8%;
+}
+
+.story-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 50px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.story-text {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.story-text em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.story-signature {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 60px;
+  letter-spacing: 0.05em;
+}
+
+/* ============ PROTOCOLS GRID ============ */
+.protocols-section {
+  padding: 180px 8%;
+}
+
+.section-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 30px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--ink);
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: -0.01em;
+}
+
+.section-lead {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 90px;
+  line-height: 1.7;
+}
+
+.protocols-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto 50px;
+}
+
+.protocol-card {
+  padding: 45px 32px;
+  border: 1px solid var(--gold-soft);
+  background: var(--paper);
+  position: relative;
+  transition: all 0.6s ease;
+}
+
+.protocol-card:hover {
+  background: var(--paper-warm);
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.protocol-number {
+  font-family: 'Fraunces', serif;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+}
+
+.protocol-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+.protocol-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+/* ============ CEC FEATURED — La joya ============ */
+.cec-feature {
+  max-width: 1100px;
+  margin: 80px auto 0;
+  background: var(--dark-warm);
+  color: var(--paper);
+  padding: 80px 80px 90px;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cec-feature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(ellipse at 50% 0%, rgba(154, 124, 62, 0.25), transparent 60%),
+    radial-gradient(circle at 20% 90%, rgba(184, 113, 77, 0.08), transparent 50%),
+    radial-gradient(circle at 80% 90%, rgba(122, 139, 108, 0.08), transparent 50%);
+  pointer-events: none;
+}
+
+.cec-feature::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gold);
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.cec-feature > * { position: relative; z-index: 2; }
+
+.cec-tag {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 8px 24px;
+  border: 1px solid var(--gold);
+  margin-bottom: 40px;
+}
+
+.cec-number {
+  font-family: 'Fraunces', serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  margin-bottom: 18px;
+}
+
+.cec-name {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  font-weight: 200;
+  font-style: italic;
+  color: var(--paper);
+  line-height: 1;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+
+.cec-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 35px;
+  font-weight: 400;
+}
+
+.cec-divider {
+  width: 50px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 35px;
+  opacity: 0.6;
+}
+
+.cec-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--paper-shadow);
+  max-width: 700px;
+  margin: 0 auto 25px;
+  font-weight: 300;
+}
+
+.cec-desc-emphasis {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--paper);
+  margin-top: 30px;
+  font-weight: 300;
+}
+
+.cec-desc-emphasis em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+/* ============ PIVOT ============ */
+.pivot {
+  background: var(--dark);
+  color: var(--paper);
+  padding: 200px 8%;
+  text-align: center;
+  position: relative;
+}
+
+.pivot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 30% 40%, rgba(154, 124, 62, 0.12), transparent 60%),
+    radial-gradient(circle at 70% 60%, rgba(184, 113, 77, 0.08), transparent 60%);
+  pointer-events: none;
+}
+
+.pivot-text {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 200;
+  font-style: italic;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  position: relative;
+  z-index: 2;
+}
+
+.pivot-text em {
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* ============ REVELATION ============ */
+.revelation {
+  padding: 220px 8% 180px;
+  text-align: center;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+.revelation-badge {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 8px 22px;
+  border: 1px solid var(--gold);
+  margin-bottom: 50px;
+}
+
+.revelation-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 200;
+  font-style: italic;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 40px;
+  letter-spacing: -0.02em;
+}
+
+.revelation-sub {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-soft);
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+/* ============ PILLARS ============ */
+.pillars-section {
+  background: var(--paper-warm);
+  padding: 180px 8%;
+}
+
+.pillars-list {
+  max-width: 920px;
+  margin: 80px auto 0;
+}
+
+.pillar-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 60px;
+  padding: 50px 0;
+  border-bottom: 1px solid var(--gold-soft);
+  align-items: start;
+}
+
+.pillar-item:last-child { border-bottom: none; }
+
+.pillar-num-big {
+  font-family: 'Fraunces', serif;
+  font-size: 3.2rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.pillar-content h3 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.pillar-tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+
+.pillar-content p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+/* ============ DIFFERENTIATORS ============ */
+.differentiators {
+  padding: 180px 8%;
+}
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+  max-width: 1100px;
+  margin: 80px auto 0;
+}
+
+.diff-card {
+  text-align: center;
+  padding: 0 10px;
+}
+
+.diff-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 30px;
+}
+
+.diff-icon path,
+.diff-icon circle,
+.diff-icon line {
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  fill: none;
+}
+
+.diff-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.diff-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+/* ============ WHAT YOU GET ============ */
+.deliverables {
+  background: var(--dark-warm);
+  color: var(--paper);
+  padding: 200px 8%;
+  position: relative;
+}
+
+.deliverables::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(154, 124, 62, 0.08), transparent 50%);
+  pointer-events: none;
+}
+
+.deliverables .section-eyebrow { color: var(--gold); }
+.deliverables .section-title { color: var(--paper); }
+.deliverables .section-lead { color: var(--paper-shadow); }
+
+.deliverables-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 60px;
+  max-width: 1000px;
+  margin: 80px auto 0;
+  position: relative;
+  z-index: 2;
+}
+
+.deliverable {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.deliverable-num {
+  font-family: 'Fraunces', serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  min-width: 24px;
+}
+
+.deliverable-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--paper-shadow);
+}
+
+/* ============ FOR WHOM ============ */
+.for-whom {
+  padding: 180px 8%;
+}
+
+.whom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1000px;
+  margin: 80px auto 0;
+}
+
+.whom-block h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 30px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.whom-list {
+  list-style: none;
+}
+
+.whom-list li {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  padding: 14px 0;
+  padding-left: 24px;
+  position: relative;
+}
+
+.whom-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 23px;
+  width: 12px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.whom-list.no li::before {
+  background: var(--ink-faded);
+}
+
+/* ============ CTA FINAL ============ */
+.cta-final {
+  background: var(--paper);
+  padding: 200px 8% 120px;
+  text-align: center;
+  position: relative;
+}
+
+.cta-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+.cta-headline {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 200;
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 30px;
+  letter-spacing: -0.02em;
+}
+
+.cta-text {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  max-width: 500px;
+  margin: 0 auto 70px;
+  line-height: 1.7;
+}
+
+.price-block {
+  margin: 60px 0;
+}
+
+.price-line-cta {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 24px;
+  opacity: 0.6;
+}
+
+.price-launch-tag {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 7px 20px;
+  border: 1px solid var(--gold);
+  margin-bottom: 30px;
+  background: rgba(154, 124, 62, 0.06);
+}
+
+.price-prelude {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+
+.price-label-cta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+  margin-bottom: 10px;
+}
+
+.price-amount-cta {
+  font-family: 'Fraunces', serif;
+  font-size: 5rem;
+  font-weight: 200;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.price-limited {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-top: 22px;
+  font-weight: 500;
+}
+
+.price-cta-line {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink);
+  margin-top: 30px;
+  letter-spacing: 0.01em;
+}
+
+.cta-phone-block {
+  margin-top: 60px;
+  padding-top: 50px;
+  border-top: 1px solid var(--gold-soft);
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-contact {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.cta-phone {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 28px;
+  border: 1px solid var(--gold);
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.cta-phone:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.cta-phone:hover .whatsapp-icon {
+  fill: var(--paper);
+}
+
+.whatsapp-icon {
+  width: 22px;
+  height: 22px;
+  fill: var(--gold);
+  transition: fill 0.4s ease;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  background: var(--dark);
+  color: var(--paper-shadow);
+  padding: 110px 8% 70px;
+  text-align: center;
+  font-family: 'DM Sans', sans-serif;
+  position: relative;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(ellipse at 50% 0%, rgba(154, 124, 62, 0.15), transparent 60%);
+  pointer-events: none;
+}
+
+.footer > * { position: relative; z-index: 2; }
+
+.footer-statement {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.4;
+  margin-bottom: 50px;
+  letter-spacing: -0.01em;
+}
+
+.footer-statement-soft {
+  color: var(--paper);
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.footer-statement-gold {
+  color: var(--gold);
+  display: inline-block;
+}
+
+.footer-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 40px;
+  opacity: 0.5;
+}
+
+.footer-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.3em;
+  color: var(--paper);
+  margin-bottom: 10px;
+}
+
+.footer-tagline {
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0;
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  color: var(--ink-faded);
+  font-style: italic;
+  font-family: 'Fraunces', serif;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  section { padding: 100px 6%; }
+  .story, .protocols-section, .pillars-section, .differentiators, .deliverables, .for-whom { padding: 120px 6%; }
+  .pivot { padding: 140px 6%; }
+  .revelation { padding: 140px 6% 120px; }
+  .cta-final { padding: 140px 6% 100px; }
+  
+  .protocols-grid { grid-template-columns: 1fr; gap: 30px; }
+  .cec-feature { padding: 60px 32px 70px; margin-top: 50px; }
+  .diff-grid { grid-template-columns: 1fr; gap: 60px; }
+  .deliverables-grid { grid-template-columns: 1fr; gap: 25px; }
+  .whom-grid { grid-template-columns: 1fr; gap: 50px; }
+  
+  .pillar-item { grid-template-columns: 1fr; gap: 20px; }
+  .pillar-num-big { font-size: 2.2rem; }
+  
+  .brand-fixed { left: 20px; top: 20px; font-size: 0.7rem; }
+  .audio-toggle { bottom: 20px; right: 20px; width: 48px; height: 48px; }
+  
+  .price-amount-cta { font-size: 3.5rem; }
+}
+
+@media (max-width: 1000px) and (min-width: 769px) {
+  .protocols-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Brand fixed -->
+<div class="brand-fixed" id="brandFixed">KIKO MARTÍNEZ</div>
+
+<!-- Audio toggle -->
+<button class="audio-toggle" id="audioToggle" aria-label="Activar música ambiental">
+  <div class="audio-pulse"></div>
+  <svg class="audio-icon" id="audioIcon" viewBox="0 0 24 24">
+    <path d="M3 9v6h4l5 5V4L7 9H3z M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
+  </svg>
+</button>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-eyebrow reveal">El último protocolo</div>
+  <h1 class="hero-title reveal reveal-delay-1">
+    <span>La pieza</span>
+    <span class="line-2">que faltaba.</span>
+  </h1>
+  <p class="hero-subtitle reveal reveal-delay-2">
+    Cuando todo lo demás ya está dicho,<br>el cuerpo todavía tiene una palabra propia.
+  </p>
+  <div class="hero-divider reveal reveal-delay-3"></div>
+  <div class="scroll-text reveal reveal-delay-4">
+    <span>Desliza para entrar</span>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="story">
+  <div class="container-narrow">
+    <div class="story-eyebrow reveal">Más de doce años</div>
+    <p class="story-text reveal reveal-delay-1">
+      Llevo más de doce años escuchando cuerpos.
+      Aprendí pronto que un cuerpo no se trata, <em>se conversa</em>.
+      Que detrás de cada tensión hay una historia,
+      detrás de cada dolor una emoción que no encontró otro camino.
+    </p>
+    <p class="story-signature reveal reveal-delay-2">— Kiko Martínez</p>
+  </div>
+</section>
+
+<!-- ============ PROTOCOLS ============ -->
+<section class="protocols-section">
+  <div class="container">
+    <div class="section-eyebrow reveal">El camino recorrido</div>
+    <h2 class="section-title reveal reveal-delay-1">Los protocolos<br>que abrieron la puerta</h2>
+    <p class="section-lead reveal reveal-delay-2">
+      Cada uno nació de una pregunta que escuché muchas veces en consulta.
+      Cada uno encontró su gente. Y cada uno me llevó al siguiente.
+    </p>
+    
+    <div class="protocols-grid">
+      <div class="protocol-card reveal reveal-delay-1">
+        <div class="protocol-number">— Protocolo I</div>
+        <h3 class="protocol-name">Protocolo Personalizado</h3>
+        <p class="protocol-desc">Tu programa para casa, diseñado uno a uno después de la consulta. Estiramientos, fortalecimiento, yoga, suplementación natural y hábitos pensados específicamente para tu cuerpo y tu momento. El acompañamiento que continúa cuando te bajas de la camilla, semana tras semana.</p>
+      </div>
+      
+      <div class="protocol-card reveal reveal-delay-2">
+        <div class="protocol-number">— Protocolo II</div>
+        <h3 class="protocol-name">Protocolo Nutricional</h3>
+        <p class="protocol-desc">Una mirada honesta a tu relación con la comida. Plan alimentario quincenal real, coaching nutricional emocional, fitoterapia, ejercicio personalizado y hábitos circadianos. Nutrición consciente que se sostiene en el tiempo, no dietas que duran tres semanas.</p>
+      </div>
+      
+      <div class="protocol-card reveal reveal-delay-3">
+        <div class="protocol-number">— Protocolo III</div>
+        <h3 class="protocol-name">Climaterio y Menopausia</h3>
+        <p class="protocol-desc">Equilibrio Vital. Acompañamiento integral para mujeres en transición hormonal y emocional. Ejercicio adaptado, regulación del sistema nervioso, suplementación natural, nutrición hormonal y coaching para esa etapa de vida que merece ser bien acompañada.</p>
+      </div>
+    </div>
+
+    <!-- Método CEC destacado como pieza única -->
+    <div class="cec-feature reveal reveal-delay-4">
+      <div class="cec-tag">La joya de la casa</div>
+      <div class="cec-number">— Protocolo IV</div>
+      <h3 class="cec-name">Método CEC</h3>
+      <div class="cec-subtitle">Cuerpo · Emoción · Conciencia</div>
+      <div class="cec-divider"></div>
+      <p class="cec-desc">
+        El proceso más profundo de toda mi obra. Una metodología propia que cruza la Escala ER-CEC, el perfil regulador, el coaching terapéutico integrativo, el yoga, la respiración consciente, las herramientas emocionales y la nutrición integrativa.
+      </p>
+      <p class="cec-desc cec-desc-emphasis">
+        Para quien está listo no solo para mejorar, sino para <em>transformarse de verdad</em>.<br>
+        La culminación de todo lo que he aprendido en estos años.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIVOT ============ -->
+<section class="pivot">
+  <div class="container-narrow">
+    <p class="pivot-text reveal">
+      Pero faltaba una pieza.<br>
+      La más cotidiana de todas.<br>
+      <em>El cuerpo cuando no estoy contigo.</em>
+    </p>
+  </div>
+</section>
+
+<!-- ============ REVELATION ============ -->
+<section class="revelation">
+  <div class="revelation-badge reveal">Nuevo · El quinto protocolo</div>
+  <h2 class="revelation-title reveal reveal-delay-1">Protocolo de<br>Movimiento Integral</h2>
+  <p class="revelation-sub reveal reveal-delay-2">
+    Cuatro pilares para volver a habitar tu cuerpo.<br>
+    Cada día. En tu casa. A tu ritmo.
+  </p>
+</section>
+
+<!-- ============ PILLARS ============ -->
+<section class="pillars-section">
+  <div class="container">
+    <div class="section-eyebrow reveal">Los cuatro pilares</div>
+    <h2 class="section-title reveal reveal-delay-1">Cuatro mundos<br>en un solo programa</h2>
+    <p class="section-lead reveal reveal-delay-2">
+      Hasta ahora tenías que ir a cuatro profesionales que no se hablaban entre sí.
+      Aquí están integrados bajo una sola lectura: la tuya.
+    </p>
+    
+    <div class="pillars-list">
+      <div class="pillar-item reveal">
+        <div class="pillar-num-big">01</div>
+        <div class="pillar-content">
+          <div class="pillar-tagline">El sistema nervioso</div>
+          <h3>Yoga Terapéutico</h3>
+          <p>No la clase grupal del gimnasio. Yoga clínico que primero lee el estado de tu sistema nervioso — hipervigilante, regulado o disociado — y elige la práctica que tu cuerpo necesita hoy. Yin, Restaurativo, Hatha, Nidra, Vagal. La dimensión contemplativa que regula desde dentro.</p>
+        </div>
+      </div>
+      
+      <div class="pillar-item reveal">
+        <div class="pillar-num-big">02</div>
+        <div class="pillar-content">
+          <div class="pillar-tagline">La masa que sostiene</div>
+          <h3>Fuerza Funcional</h3>
+          <p>Mancuernas, bandas, isométricos. Porque después de los 35 perdemos masa muscular si no entrenamos fuerza, y esa pérdida silenciosa es la antesala de la fragilidad. Aquí entrenas fuerza de verdad, pero sin caer en la cultura del gimnasio. Adaptada a tu edad y a tu cuerpo.</p>
+        </div>
+      </div>
+      
+      <div class="pillar-item reveal">
+        <div class="pillar-num-big">03</div>
+        <div class="pillar-content">
+          <div class="pillar-tagline">El centro que estabiliza</div>
+          <h3>Movilidad y Core</h3>
+          <p>No es estirar. Es biomecánica aplicada: rango articular real, control motor, estabilidad profunda desde el transverso, el suelo pélvico, los multífidos. La musculatura que sostiene la columna y que ningún abdominal de revista activa. Una "ducha articular" diaria de diez minutos.</p>
+        </div>
+      </div>
+      
+      <div class="pillar-item reveal">
+        <div class="pillar-num-big">04</div>
+        <div class="pillar-content">
+          <div class="pillar-tagline">La inteligencia primitiva</div>
+          <h3>Movimiento Natural</h3>
+          <p>Calistenia adaptada, patrones de locomoción, transiciones suelo-pie, flujos animales simplificados. El pilar que devuelve al cuerpo su inteligencia más antigua. Para los mayores significa saber levantarse del suelo sin agarrarse. Para todos: diversión, exploración, sorpresa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFFERENTIATORS ============ -->
+<section class="differentiators">
+  <div class="container">
+    <div class="section-eyebrow reveal">Lo que nadie más está haciendo</div>
+    <h2 class="section-title reveal reveal-delay-1">Por qué este<br>protocolo es distinto</h2>
+    
+    <div class="diff-grid">
+      <div class="diff-card reveal reveal-delay-1">
+        <svg class="diff-icon" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="22"/>
+          <line x1="30" y1="8" x2="30" y2="14"/>
+          <line x1="30" y1="46" x2="30" y2="52"/>
+          <line x1="8" y1="30" x2="14" y2="30"/>
+          <line x1="46" y1="30" x2="52" y2="30"/>
+          <path d="M30 30 L40 22"/>
+          <circle cx="30" cy="30" r="2" fill="currentColor"/>
+        </svg>
+        <h3 class="diff-title">Adaptación radical por edad</h3>
+        <p class="diff-text">No es el mismo programa con menos peso. Es una arquitectura diferente para cada franja de vida — de los 35 a los 80 — porque a cada edad el cuerpo necesita algo distinto. Y eso casi nadie lo está mirando.</p>
+      </div>
+      
+      <div class="diff-card reveal reveal-delay-2">
+        <svg class="diff-icon" viewBox="0 0 60 60">
+          <circle cx="20" cy="20" r="6"/>
+          <circle cx="30" cy="30" r="6"/>
+          <circle cx="40" cy="40" r="6"/>
+          <path d="M20 14 Q30 8 40 14"/>
+        </svg>
+        <h3 class="diff-title">Semáforo clínico personal</h3>
+        <p class="diff-text">Cada ejercicio lleva un código: verde si es seguro para tu cuerpo, amarillo si requiere adaptación, rojo si está contraindicado. Te quito la angustia del "¿esto será para mí?" — porque ya está leído.</p>
+      </div>
+      
+      <div class="diff-card reveal reveal-delay-3">
+        <svg class="diff-icon" viewBox="0 0 60 60">
+          <path d="M30 12 C20 12, 14 22, 14 30 C14 38, 20 48, 30 48 C40 48, 46 38, 46 30 C46 22, 40 12, 30 12 Z"/>
+          <path d="M22 28 Q30 36 38 28"/>
+          <circle cx="24" cy="24" r="1.5" fill="currentColor"/>
+          <circle cx="36" cy="24" r="1.5" fill="currentColor"/>
+        </svg>
+        <h3 class="diff-title">Cuerpo como territorio emocional</h3>
+        <p class="diff-text">El programa lee el patrón emocional-somático que vive en tu cuerpo y elige los ejercicios desde ahí. Esto es lo que ningún personal trainer ni app de fitness puede hacer. Requiere años de experiencia entendiendo cuerpo y mente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DELIVERABLES ============ -->
+<section class="deliverables">
+  <div class="container">
+    <div class="section-eyebrow reveal">Lo que te llevas a casa</div>
+    <h2 class="section-title reveal reveal-delay-1">Algo único hecho<br>a medida para ti</h2>
+    <p class="section-lead reveal reveal-delay-2">
+      No es una rutina. No es un PDF genérico. Es un programa personal, diseñado para tu cuerpo concreto, con dieciséis secciones cuidadas en un formato web accesible para siempre.
+    </p>
+    
+    <div class="deliverables-grid">
+      <div class="deliverable reveal"><div class="deliverable-num">01</div><div class="deliverable-text">Carta de bienvenida personal escrita para ti</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">02</div><div class="deliverable-text">Perfil integral: cuerpo, sistema nervioso, emoción</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">03</div><div class="deliverable-text">Biblioteca completa de yoga terapéutico</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">04</div><div class="deliverable-text">Biblioteca de fuerza con material adaptado</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">05</div><div class="deliverable-text">Biblioteca de movilidad y core profundo</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">06</div><div class="deliverable-text">Biblioteca de calistenia y movimiento natural</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">07</div><div class="deliverable-text">Planificación de seis semanas en tres fases</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">08</div><div class="deliverable-text">Modo Express de quince minutos para días difíciles</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">09</div><div class="deliverable-text">Sistema de gamificación: XP, medallas, racha</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">10</div><div class="deliverable-text">Calendario semanal con sankalpa diaria</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">11</div><div class="deliverable-text">Ocho hábitos integrados con cronoterapia</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">12</div><div class="deliverable-text">Selección de lecturas que abren camino</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">13</div><div class="deliverable-text">Diario de práctica imprimible</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">14</div><div class="deliverable-text">Avisos clínicos y adaptaciones por patología</div></div>
+      <div class="deliverable reveal"><div class="deliverable-num">15</div><div class="deliverable-text">Carta de despedida y seguimiento posterior</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOR WHOM ============ -->
+<section class="for-whom">
+  <div class="container">
+    <div class="section-eyebrow reveal">Honestidad clara</div>
+    <h2 class="section-title reveal reveal-delay-1">¿Es esto para ti?</h2>
+    
+    <div class="whom-grid">
+      <div class="whom-block reveal reveal-delay-1">
+        <h4>Sí, si te reconoces aquí</h4>
+        <ul class="whom-list">
+          <li>Tienes entre 35 y 75 y notas que tu cuerpo ya no responde igual</li>
+          <li>Has probado yoga y necesitas también fuerza, o entrenas fuerza y necesitas calmar</li>
+          <li>Quieres llegar mayor con autonomía, no con miedo</li>
+          <li>Has pasado por consulta y quieres continuar el trabajo en casa</li>
+          <li>Estás en una transición vital y necesitas volver a tu cuerpo</li>
+          <li>Buscas un programa serio, no una rutina de Instagram</li>
+        </ul>
+      </div>
+      
+      <div class="whom-block reveal reveal-delay-2">
+        <h4>No, si buscas esto</h4>
+        <ul class="whom-list no">
+          <li>Un plan para perder diez kilos en dos meses</li>
+          <li>Rutinas de alto rendimiento deportivo</li>
+          <li>Un entrenador motivacional que te grite</li>
+          <li>Resultados inmediatos sin proceso</li>
+          <li>Un programa genérico que valga para cualquiera</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta-final">
+  <div class="container-narrow">
+    <div class="cta-eyebrow reveal">La invitación</div>
+    <h2 class="cta-headline reveal reveal-delay-1">
+      Vuelve a habitar<br>tu cuerpo.
+    </h2>
+    <p class="cta-text reveal reveal-delay-2">
+      Cada protocolo se diseña uno a uno, después de conocer tu historia.
+      Empezamos con una conversación, sin compromiso.
+    </p>
+    
+    <div class="price-block reveal reveal-delay-3">
+      <div class="price-line-cta"></div>
+      <div class="price-launch-tag">Precio de lanzamiento</div>
+      <div class="price-prelude">Todo esto, por solo</div>
+      <div class="price-amount-cta">20€</div>
+      <div class="price-limited">Por tiempo limitado · Promoción de lanzamiento</div>
+      <div class="price-cta-line">Es tu momento de empezar.</div>
+    </div>
+    
+    <div class="cta-phone-block reveal reveal-delay-4">
+      <p class="cta-contact">Contacto sin compromiso vía WhatsApp</p>
+      <a href="https://wa.me/34665865557" class="cta-phone" target="_blank" rel="noopener">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        <span>665 86 55 57</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <p class="footer-statement">
+    <span class="footer-statement-soft">Tu bienestar,</span>
+    <span class="footer-statement-gold">mi máxima prioridad.</span>
+  </p>
+  <div class="footer-divider"></div>
+  <div class="footer-brand">KIKO MARTÍNEZ</div>
+  <div class="footer-tagline">Terapeuta Natural y Coach</div>
+</footer>
+
+<script>
+// ============ PROGRESS BAR ============
+window.addEventListener('scroll', () => {
+  const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const progress = (scrollTop / scrollHeight) * 100;
+  document.getElementById('progressBar').style.width = progress + '%';
+  
+  // Show brand fixed after hero
+  const hero = document.querySelector('.hero');
+  const brandFixed = document.getElementById('brandFixed');
+  if (scrollTop > hero.offsetHeight * 0.7) {
+    brandFixed.classList.add('visible');
+  } else {
+    brandFixed.classList.remove('visible');
+  }
+});
+
+// ============ REVEAL ON SCROLL ============
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.12,
+  rootMargin: '0px 0px -50px 0px'
+});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ============ AMBIENT AUDIO (Web Audio API) ============
+let audioContext = null;
+let isPlaying = false;
+let activeNodes = [];
+
+const audioToggle = document.getElementById('audioToggle');
+const audioIcon = document.getElementById('audioIcon');
+
+const playPath = 'M3 9v6h4l5 5V4L7 9H3z M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z M19 12c0-2.94-1.95-5.43-4.5-6.32v1.05c2.06.84 3.5 2.86 3.5 5.27s-1.44 4.43-3.5 5.27v1.05C17.05 17.43 19 14.94 19 12z';
+const pausePath = 'M6 5h4v14H6V5z M14 5h4v14h-4V5z';
+
+function createAmbientLayer(freq, gainLevel, lfoFreq, lfoDepth, filterFreq) {
+  const osc = audioContext.createOscillator();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  
+  const gain = audioContext.createGain();
+  gain.gain.value = 0;
+  
+  // Slow LFO for organic modulation
+  const lfo = audioContext.createOscillator();
+  lfo.frequency.value = lfoFreq;
+  const lfoGain = audioContext.createGain();
+  lfoGain.gain.value = lfoDepth;
+  lfo.connect(lfoGain);
+  lfoGain.connect(gain.gain);
+  
+  // Warm lowpass filter
+  const filter = audioContext.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = filterFreq;
+  filter.Q.value = 0.7;
+  
+  // Slight stereo movement via panner
+  const panner = audioContext.createStereoPanner();
+  panner.pan.value = (Math.random() - 0.5) * 0.6;
+  
+  // Slow pan LFO
+  const panLfo = audioContext.createOscillator();
+  panLfo.frequency.value = 0.04 + Math.random() * 0.06;
+  const panLfoGain = audioContext.createGain();
+  panLfoGain.gain.value = 0.4;
+  panLfo.connect(panLfoGain);
+  panLfoGain.connect(panner.pan);
+  
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(panner);
+  panner.connect(audioContext.destination);
+  
+  osc.start();
+  lfo.start();
+  panLfo.start();
+  
+  // Fade in slowly
+  const now = audioContext.currentTime;
+  gain.gain.linearRampToValueAtTime(gainLevel, now + 4.5);
+  
+  return { osc, gain, lfo, panLfo };
+}
+
+function startAmbient() {
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  
+  // Resume if suspended
+  if (audioContext.state === 'suspended') {
+    audioContext.resume();
+  }
+  
+  // Layered ambient — pentatonic minor in A (low octaves for grounding)
+  // Frequencies chosen for warmth and meditation
+  const layers = [
+    { freq: 110.00, gain: 0.08, lfo: 0.04, depth: 0.015, filter: 600 }, // A2 — bass drone
+    { freq: 164.81, gain: 0.05, lfo: 0.06, depth: 0.012, filter: 700 }, // E3 — fifth
+    { freq: 220.00, gain: 0.04, lfo: 0.08, depth: 0.01, filter: 900 },  // A3 — octave
+    { freq: 277.18, gain: 0.025, lfo: 0.05, depth: 0.008, filter: 1100 }, // C#4 — third (warm)
+    { freq: 329.63, gain: 0.02, lfo: 0.07, depth: 0.007, filter: 1300 }  // E4 — fifth high
+  ];
+  
+  activeNodes = layers.map(l => createAmbientLayer(l.freq, l.gain, l.lfo, l.depth, l.filter));
+  
+  // Master subtle reverb-ish feel via gain envelope on master
+  isPlaying = true;
+}
+
+function stopAmbient() {
+  if (!audioContext) return;
+  const now = audioContext.currentTime;
+  activeNodes.forEach(({ osc, gain, lfo, panLfo }) => {
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.linearRampToValueAtTime(0, now + 1.5);
+    setTimeout(() => {
+      try { osc.stop(); lfo.stop(); panLfo.stop(); } catch(e) {}
+    }, 1700);
+  });
+  activeNodes = [];
+  isPlaying = false;
+}
+
+audioToggle.addEventListener('click', () => {
+  if (!isPlaying) {
+    startAmbient();
+    audioToggle.classList.add('playing');
+    audioIcon.innerHTML = `<path d="${pausePath}"/>`;
+    audioToggle.setAttribute('aria-label', 'Pausar música ambiental');
+  } else {
+    stopAmbient();
+    audioToggle.classList.remove('playing');
+    audioIcon.innerHTML = `<path d="${playPath}"/>`;
+    audioToggle.setAttribute('aria-label', 'Activar música ambiental');
+  }
+});
+</script>
+
+</body>
+</html>
