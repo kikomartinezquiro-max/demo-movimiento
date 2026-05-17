@@ -1531,6 +1531,30 @@ audioToggle.addEventListener('click', () => {
   }
 });
 </script>
+  <audio id="audioCEC" src="audio/musica.mp3" loop preload="auto"></audio>
+
+<script>
+(function() {
+    // Buscamos el botón (audioToggle es el que usa tu código original)
+    const btn = document.querySelector('.audio-toggle') || document.getElementById('botonAudio');
+    const audio = document.getElementById('audioCEC');
+
+    if (btn && audio) {
+        // Esta línea es "magia": anula el error del código viejo y usa el nuevo
+        btn.addEventListener('click', function(e) {
+            e.stopImmediatePropagation(); 
+            if (audio.paused) {
+                audio.play().then(() => {
+                    btn.classList.add('playing');
+                }).catch(err => console.log("Error de reproducción:", err));
+            } else {
+                audio.pause();
+                btn.classList.remove('playing');
+            }
+        }, true);
+    }
+})();
+</script>
 
 </body>
 </html>
